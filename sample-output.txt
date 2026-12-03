@@ -1,0 +1,34 @@
+Issuer: raD7LvRtLSWLpuTXyMsniEcUn3MzsQuMKm
+Holder: rnTjb9eSLaaxKG3coLrvuD62Aj6Pxf8eQq
+AccountSet asfDefaultRipple: tesSUCCESS
+  https://testnet.xrpl.org/transactions/CADC2DE998021251EA11DC03746F7F870E85823F5EB6DE01B3B7ECFC2E942603
+TrustSet limit 100 LRN: tesSUCCESS
+  https://testnet.xrpl.org/transactions/F921341C3C8553E1306A5690AA4B7B8D8AD88F8ED2330266B7379E2CF93A5350
+Payment 40 LRN: tesSUCCESS
+  https://testnet.xrpl.org/transactions/6AF4F8D9B120BF31ED6F8B4CE2F6C600983A150FFF6A35B1593212126B833CD6
+Holder account_lines: [
+  {
+    "peer": "raD7LvRtLSWLpuTXyMsniEcUn3MzsQuMKm",
+    "currency": "LRN",
+    "balance": "40",
+    "limit": "100",
+    "limit_peer": "0",
+    "no_ripple": true,
+    "no_ripple_peer": false
+  }
+]
+Issuer account_lines: [
+  {
+    "peer": "rnTjb9eSLaaxKG3coLrvuD62Aj6Pxf8eQq",
+    "currency": "LRN",
+    "balance": "-40",
+    "limit": "0",
+    "limit_peer": "100",
+    "no_ripple": false,
+    "no_ripple_peer": true
+  }
+]
+Issuer gateway_balances obligations: {"LRN":"40"}
+Payment 70 LRN (over the limit): tecPATH_PARTIAL
+  https://testnet.xrpl.org/transactions/6097D1288C1C6E0E10A12CC8EF703BBBC5F8551C866A028424FE4B567213F1C9
+Holder balance after the over-limit attempt: 40 LRN
