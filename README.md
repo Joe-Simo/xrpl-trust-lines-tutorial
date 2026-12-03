@@ -1,32 +1,39 @@
-# How trust lines work on the XRP Ledger, in one TypeScript script
+# XRPL Education Month tutorials
 
-Companion code for the DEV article
-[How trust lines work on the XRP Ledger, in one TypeScript script](https://dev.to/joesimo/how-trust-lines-work-on-the-xrp-ledger-in-one-typescript-script-4bgg),
-my entry for the XRP Ledger Foundation's #XRPEducationMonth.
+Companion code for two DEV articles that are entries for the XRP Ledger Foundation's #XRPEducationMonth. Both scripts run on the public XRPL **Testnet** (no real funds, no keys of yours).
 
-The script runs on the public XRPL **Testnet** (no real funds, no keys of yours). It:
+- [How trust lines work on the XRP Ledger, in one TypeScript script](https://dev.to/joesimo/how-trust-lines-work-on-the-xrp-ledger-in-one-typescript-script-4bgg)
+- How time-based escrow works on the XRP Ledger, in one TypeScript script (draft, not published yet)
 
-1. Funds two fresh accounts from the Testnet faucet: an issuer and a holder.
-2. Enables Default Ripple on the issuer (`AccountSet`).
-3. Opens a trust line from the holder for up to 100 `LRN` (`TrustSet`).
-4. Pays 40 `LRN` from the issuer to the holder (`Payment`).
-5. Reads the line from both sides with `account_lines` and `gateway_balances`.
-6. Tries to pay 70 more `LRN`, which goes past the limit and fails with `tecPATH_PARTIAL`.
+## Trust lines
 
-## Run it
+`issued-assets.ts` issues a made-up Testnet token (`LRN`), opens a trust line, reads both sides, and hits the trust limit on purpose.
 
 ```bash
 npm install
 npm start
 ```
 
-Needs Node 18 or newer. To use another Testnet server:
+`sample-output.txt` is a real Testnet run, with links to each transaction on testnet.xrpl.org.
+
+## Time-based escrow
+
+`escrow/timed-escrow.ts` locks Testnet XRP in two escrows: one is finished after `FinishAfter`, and one is canceled after `CancelAfter`. It also tries both finishes at the wrong time, so you can see the ledger reject them.
+
+```bash
+XRPL_WS=wss://testnet.xrpl-labs.com npm run escrow
+```
+
+`escrow/sample-output.txt` is a real Testnet run from Dec 3, 2026.
+
+## Testnet server
+
+Needs Node 18 or newer. Any public Testnet WebSocket works. If the default (`wss://s.altnet.rippletest.net:51233`) is blocked or drops, set `XRPL_WS`:
 
 ```bash
 XRPL_WS=wss://testnet.xrpl-labs.com npm start
+XRPL_WS=wss://testnet.xrpl-labs.com npm run escrow
 ```
-
-`sample-output.txt` is a real run on the Testnet (Dec 3, 2026), with links to each transaction on testnet.xrpl.org.
 
 ## Notes
 

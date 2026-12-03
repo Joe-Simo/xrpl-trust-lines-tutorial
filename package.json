@@ -1,10 +1,19 @@
 {
   "name": "xrpl-trust-lines-tutorial",
   "version": "1.0.0",
-  "description": "One TypeScript script that issues a test token, opens a trust line, reads both sides, and hits the trust limit on purpose (XRPL Testnet).",
+  "description": "TypeScript Testnet tutorials: trust lines and time-based escrow on the XRP Ledger (#XRPEducationMonth).",
   "license": "MIT",
   "type": "commonjs",
-  "scripts": { "start": "tsx issued-assets.ts" },
-  "dependencies": { "tsx": "^4.23.15", "typescript": "^7.0.2", "xrpl": "^5.3.0" },
-  "devDependencies": { "@types/node": "^26.6.11" }
+  "scripts": {
+    "start": "tsx issued-assets.ts",
+    "escrow": "tsx escrow/timed-escrow.ts"
+  },
+  "dependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "xrpl": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
 }

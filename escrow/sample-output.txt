@@ -1,0 +1,62 @@
+Sender: rwwXBQYKttn2eXGoHJyiFkKS1Vz53ZUgLz
+Recipient: rwaUBRaU5B1wSGEvkuLn7WRMU4W16RVGgg
+Sender balance: 100 XRP
+Recipient balance: 100 XRP
+Escrow A FinishAfter: 2026-12-03T14:47:56.000Z
+Escrow A CancelAfter: 2026-12-03T14:50:31.000Z
+EscrowCreate 10 XRP (escrow A): tesSUCCESS
+  https://testnet.xrpl.org/transactions/6E7BC9AE236749670DAEB46A4497D16DEEFCD104B869C516EC7D4853B54C842C
+  Sequence: 195373
+Sender balance after EscrowCreate A: 89.999988 XRP
+Sender escrows after creating A: [
+  {
+    "destination": "rwaUBRaU5B1wSGEvkuLn7WRMU4W16RVGgg",
+    "amount_xrp": 10,
+    "finish_after": "2026-12-03T14:47:56.000Z",
+    "cancel_after": "2026-12-03T14:50:31.000Z"
+  }
+]
+EscrowFinish A (too early): tecNO_PERMISSION
+  https://testnet.xrpl.org/transactions/07387AADED0E58666ACFC99BF55E400C45A66A1F7DD4E67CB04559316D1C35F8
+  Sequence: 195375
+Recipient balance after early finish attempt: 99.999988 XRP
+Waiting until validated ledger close is after FinishAfter for escrow A (2026-12-03T14:47:56.000Z)...
+  Latest close 2026-12-03T14:47:41.000Z; waiting 8s.
+  Latest close 2026-12-03T14:47:50.000Z; waiting 6s.
+  Validated ledger closed at 2026-12-03T14:48:00.000Z. Ready.
+EscrowFinish A (after FinishAfter): tesSUCCESS
+  https://testnet.xrpl.org/transactions/D361046B5A3567FE27ECC62E1C70FD790DC18C05A016680F93CB0E54AC33A576
+  Sequence: 195376
+Sender balance after finishing A: 89.999988 XRP
+Recipient balance after finishing A: 109.999976 XRP
+Sender escrows after finishing A: []
+Escrow B FinishAfter: 2026-12-03T14:48:26.000Z
+Escrow B CancelAfter: 2026-12-03T14:48:51.000Z
+EscrowCreate 5 XRP (escrow B): tesSUCCESS
+  https://testnet.xrpl.org/transactions/644075514C1DBEA372F31C43775DF7F484C5B5D628B4DB7D126468C0C5CBECC0
+  Sequence: 195374
+Sender escrows after creating B: [
+  {
+    "destination": "rwaUBRaU5B1wSGEvkuLn7WRMU4W16RVGgg",
+    "amount_xrp": 5,
+    "finish_after": "2026-12-03T14:48:26.000Z",
+    "cancel_after": "2026-12-03T14:48:51.000Z"
+  }
+]
+Waiting until validated ledger close is after CancelAfter for escrow B (2026-12-03T14:48:51.000Z)...
+  Latest close 2026-12-03T14:48:11.000Z; waiting 8s.
+  Latest close 2026-12-03T14:48:20.000Z; waiting 8s.
+  Latest close 2026-12-03T14:48:30.000Z; waiting 8s.
+  Latest close 2026-12-03T14:48:32.000Z; waiting 8s.
+  Latest close 2026-12-03T14:48:42.000Z; waiting 8s.
+  Latest close 2026-12-03T14:48:51.000Z; waiting 1s.
+  Validated ledger closed at 2026-12-03T14:48:52.000Z. Ready.
+EscrowFinish B (after CancelAfter): tecNO_PERMISSION
+  https://testnet.xrpl.org/transactions/E70E3923BC05F31000B9130107D39E547582A929008136B975A14563E198EC7C
+  Sequence: 195377
+EscrowCancel B (after CancelAfter): tesSUCCESS
+  https://testnet.xrpl.org/transactions/71C218EA938D14A55D6732AF486EF5E46C42ED87D4B268AF7CAC6E425982AF6D
+  Sequence: 195375
+Sender balance after canceling B: 89.999964 XRP
+Recipient balance after canceling B: 109.999964 XRP
+Sender escrows after canceling B: []
