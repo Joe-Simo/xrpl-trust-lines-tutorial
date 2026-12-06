@@ -1,0 +1,38 @@
+Sender: rBzzDsUfrSSTsLYBgZRk7jrWnRRnQrSC7m
+Recipient: rQ8skiDHj1AuyPLPHZ9zcWtdD5J5d6kbi
+Sender balance: 100 XRP
+Recipient balance: 100 XRP
+CheckCreate SendMax 15 XRP (check A): tesSUCCESS
+  https://testnet.xrpl.org/transactions/FA25C616503CD3197D86A63AB31DE05863DDBCA4E6BAC6EE94E270138C255F4F
+Check A ID: ACE778F79F4926DAFD6E1A104E07091518C69FF377528BCDA3E29FF39E4883AA
+Sender balance after CheckCreate A: 99.999988 XRP
+Recipient balance after CheckCreate A: 100 XRP
+Sender checks after creating A: [
+  {
+    "check_id": "ACE778F79F4926DAFD6E1A104E07091518C69FF377528BCDA3E29FF39E4883AA",
+    "sender": "rBzzDsUfrSSTsLYBgZRk7jrWnRRnQrSC7m",
+    "destination": "rQ8skiDHj1AuyPLPHZ9zcWtdD5J5d6kbi",
+    "send_max_xrp": 15
+  }
+]
+CheckCash A for 10 XRP: tesSUCCESS
+  https://testnet.xrpl.org/transactions/198D5C854E2AC9AF47B8C413B8C96C0AE64C456A45A2A796B8C2D5F941E9268E
+Sender balance after cashing A: 89.999988 XRP
+Recipient balance after cashing A: 109.999988 XRP
+Sender checks after cashing A: []
+CheckCreate SendMax 5 XRP (check B): tesSUCCESS
+  https://testnet.xrpl.org/transactions/D892AFD4BED901260B773CF89FF8112C6A4A143FF50C7966406DA616B8E7011A
+Check B ID: 0570C1B52C84FA3415869B36ED8BB95E52A2D05AB0D03A8B2106CD31BD3B0E58
+Sender checks after creating B: [
+  {
+    "check_id": "0570C1B52C84FA3415869B36ED8BB95E52A2D05AB0D03A8B2106CD31BD3B0E58",
+    "sender": "rBzzDsUfrSSTsLYBgZRk7jrWnRRnQrSC7m",
+    "destination": "rQ8skiDHj1AuyPLPHZ9zcWtdD5J5d6kbi",
+    "send_max_xrp": 5
+  }
+]
+CheckCancel B: tesSUCCESS
+  https://testnet.xrpl.org/transactions/167403D338C08E36E155387DC0F57FA641A5BFCC8179064FE47603E48DB7B23C
+Sender balance after canceling B: 89.999964 XRP
+Recipient balance after canceling B: 109.999988 XRP
+Sender checks after canceling B: []

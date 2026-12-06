@@ -1,12 +1,13 @@
 {
   "name": "xrpl-trust-lines-tutorial",
   "version": "1.0.0",
-  "description": "TypeScript Testnet tutorials: trust lines and time-based escrow on the XRP Ledger (#XRPEducationMonth).",
+  "description": "TypeScript Testnet tutorials: trust lines, time-based escrow, and Checks on the XRP Ledger (#XRPEducationMonth).",
   "license": "MIT",
   "type": "commonjs",
   "scripts": {
     "start": "tsx issued-assets.ts",
-    "escrow": "tsx escrow/timed-escrow.ts"
+    "escrow": "tsx escrow/timed-escrow.ts",
+    "checks": "tsx checks/xrpl-checks.ts"
   },
   "dependencies": {
     "tsx": "^4.23.15",

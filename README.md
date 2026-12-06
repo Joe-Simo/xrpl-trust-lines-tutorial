@@ -1,9 +1,10 @@
 # XRPL Education Month tutorials
 
-Companion code for two DEV articles that are entries for the XRP Ledger Foundation's #XRPEducationMonth. Both scripts run on the public XRPL **Testnet** (no real funds, no keys of yours).
+Companion code for three DEV articles that are entries for the XRP Ledger Foundation's #XRPEducationMonth. All scripts run on the public XRPL **Testnet** (no real funds, no keys of yours).
 
 - [How trust lines work on the XRP Ledger, in one TypeScript script](https://dev.to/joesimo/how-trust-lines-work-on-the-xrp-ledger-in-one-typescript-script-4bgg)
-- How time-based escrow works on the XRP Ledger, in one TypeScript script (draft, not published yet)
+- [How time-based escrow works on the XRP Ledger, in one TypeScript script](https://dev.to/joesimo/how-time-based-escrow-works-on-the-xrp-ledger-in-one-typescript-script-4lal)
+- How Checks work on the XRP Ledger, in one TypeScript script (draft, not published yet)
 
 ## Trust lines
 
@@ -26,6 +27,16 @@ XRPL_WS=wss://testnet.xrpl-labs.com npm run escrow
 
 `escrow/sample-output.txt` is a real Testnet run from Dec 3, 2026.
 
+## Checks
+
+`checks/xrpl-checks.ts` creates a Check with `CheckCreate`, cashes it with `CheckCash` for less than `SendMax`, then creates and cancels a second Check with `CheckCancel`. Creating a Check does not lock the funds; they move only when the recipient cashes it.
+
+```bash
+XRPL_WS=wss://testnet.xrpl-labs.com npm run checks
+```
+
+`checks/sample-output.txt` is a real Testnet run from Dec 6, 2026.
+
 ## Testnet server
 
 Needs Node 18 or newer. Any public Testnet WebSocket works. If the default (`wss://s.altnet.rippletest.net:51233`) is blocked or drops, set `XRPL_WS`:
@@ -33,6 +44,7 @@ Needs Node 18 or newer. Any public Testnet WebSocket works. If the default (`wss
 ```bash
 XRPL_WS=wss://testnet.xrpl-labs.com npm start
 XRPL_WS=wss://testnet.xrpl-labs.com npm run escrow
+XRPL_WS=wss://testnet.xrpl-labs.com npm run checks
 ```
 
 ## Notes
